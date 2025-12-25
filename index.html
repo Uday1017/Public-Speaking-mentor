@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Public Speaking Mentor - AI-Powered Speech Analysis</title>
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header class="header">
+            <div class="logo">
+                <h1>🎤 Speaking Mentor</h1>
+                <p>AI-Powered Speech Analysis & Feedback</p>
+            </div>
+        </header>
+
+        <main class="main-content">
+            <div class="upload-section" id="uploadSection">
+                <div class="upload-card">
+                    <div class="upload-icon">📹</div>
+                    <h2>Upload Your Speaking Video</h2>
+                    <p>Get instant feedback on your presentation skills</p>
+                    
+                    <div class="upload-area" id="uploadArea">
+                        <input type="file" id="videoInput" accept="video/*" hidden>
+                        <div class="upload-content">
+                            <div class="upload-text">
+                                <span>Drag & drop your video here</span>
+                                <span>or <button class="browse-btn" onclick="document.getElementById('videoInput').click()">browse files</button></span>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="supported-formats">
+                        <small>Supported formats: MP4, MOV, AVI, WebM (Max 100MB)</small>
+                    </div>
+                </div>
+            </div>
+
+            <div class="analysis-section" id="analysisSection" style="display: none;">
+                <div class="video-preview">
+                    <video id="videoPreview" controls></video>
+                </div>
+                
+                <div class="progress-container">
+                    <div class="progress-bar">
+                        <div class="progress-fill" id="progressFill"></div>
+                    </div>
+                    <p class="progress-text" id="progressText">Processing your video...</p>
+                </div>
+                
+                <button class="analyze-btn" id="analyzeBtn">Start Analysis</button>
+            </div>
+
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="results-header">
+                    <h2>📊 Analysis Results</h2>
+                    <div class="overall-score">
+                        <span class="score-label">Overall Score</span>
+                        <div class="score-circle">
+                            <span class="score-value" id="overallScore">--</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="results-grid">
+                    <div class="result-card transcript-card">
+                        <h3>📝 Transcript</h3>
+                        <div class="transcript-content" id="transcriptContent">
+                            <p>Transcript will appear here...</p>
+                        </div>
+                    </div>
+
+                    <div class="result-card feedback-card">
+                        <h3>💡 Key Insights</h3>
+                        <div class="feedback-content" id="feedbackContent">
+                            <div class="feedback-item">
+                                <span class="feedback-icon">🎯</span>
+                                <div>
+                                    <h4>Speech Pace</h4>
+                                    <p id="paceAnalysis">Analysis pending...</p>
+                                </div>
+                            </div>
+                            <div class="feedback-item">
+                                <span class="feedback-icon">🔊</span>
+                                <div>
+                                    <h4>Volume & Clarity</h4>
+                                    <p id="clarityAnalysis">Analysis pending...</p>
+                                </div>
+                            </div>
+                            <div class="feedback-item">
+                                <span class="feedback-icon">⏱️</span>
+                                <div>
+                                    <h4>Filler Words</h4>
+                                    <p id="fillerAnalysis">Analysis pending...</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="result-card improvements-card">
+                        <h3>🚀 Improvements</h3>
+                        <div class="improvements-content" id="improvementsContent">
+                            <ul id="improvementsList">
+                                <li>Upload a video to get personalized recommendations</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="secondary-btn" onclick="resetAnalysis()">Analyze Another Video</button>
+                    <button class="primary-btn" onclick="downloadReport()">Download Report</button>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
